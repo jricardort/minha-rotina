@@ -833,7 +833,7 @@ UPPER_LEVE,
 {t:'Descanso \u2014 e o CloudMonster come\u00E7a aqui',ex:['Descanso total','\u{1F45F} FASE 0: usa o CloudMonster CAMINHANDO no dia a dia, 20-30min por dia','\u26A1 Zero corrida nele esta semana \u2014 caminhar adapta o tornozelo sem carga de impacto'],rest:true}
 ]});
 // --- S26..S31 (idx25..30) 02/11-13/12: BASE em Munique, 6 semanas ---
-const bLR=[8,10,11,9,8,10], bEasy=[4,5,5,4,5,6], bSex=[4,4,5,0,4,5];
+const bLR=[8,10,11,9,8,8], bEasy=[4,5,5,4,5,6], bSex=[4,4,5,0,4,5];
 const bQual=[
  {t:'Qualidade \u2014 4\u00D71km',ex:['Aquecimento 10min Z2','4\u00D71km a 5:55/km','Recupera\u00E7\u00E3o: 2min trote entre','Desaquecimento 5min Z1',TETO175]},
  {t:'Qualidade \u2014 5\u00D71km',ex:['Aquecimento 10min Z2','5\u00D71km a 5:55/km','Recupera\u00E7\u00E3o: 2min trote entre','Desaquecimento 5min Z1',TETO175]},
@@ -852,7 +852,10 @@ const tenQual=fase>=2?TEN_CM:TEN_ANT;
 const qual={...bQual[i],ex:[...bQual[i].ex,tenQual,PLANO_B_FRIO]};
 // O upper saiu da sexta da S27 e foi para o domingo 08/11 (fim da S26). Mudanca de
 // UM dia em cada uma das duas semanas — as outras quatro semanas de base nao mudam.
-const sexta = cut ? UPPER_LEVE : (i===1 ? TROTE_SEX_SO(bSex[i]) : TROTE_SEX(bSex[i]));
+// Sexta 11/12 (i=5): sem corrida e sem nada acima da cabeca. O filter mantem os
+// nomes dos outros exercicios intactos, para getExKey() nao perder historico.
+const UPPER_SEM_OMBRO={t:'Upper leve \u2014 sem desenvolvimento',ex:[...MUSC_UPPER_RUN_LIGHT.filter(x=>!/Desenvolvimento/.test(x)),'\u26D4 SEM CORRIDA hoje. O long\u00E3o de amanh\u00E3 \u00E9 o \u00FAltimo antes do Brasil e o primeiro em 27 dias \u2014 \u00E9 ele que importa, n\u00E3o o trote de hoje','\u26D4 SEM desenvolvimento e nada acima da cabe\u00E7a: o torcicolo destravou ontem, n\u00E3o provoca','\u00B7 Mobilidade de pesco\u00E7o e ombro, 10min','\u00B7 Sauna depois']};
+const sexta = cut ? UPPER_LEVE : (i===1 ? TROTE_SEX_SO(bSex[i]) : i===5 ? UPPER_SEM_OMBRO : TROTE_SEX(bSex[i]));
 const domingo = i===0
  ? {t:'\u{1F3CB}\uFE0F Upper leve + sauna',ex:[...MUSC_UPPER_RUN_LIGHT,'\u00B7 Sauna 10min depois','\u{1F9B5} ZERO perna hoje \u2014 amanh\u00E3 \u00E9 o dia dela, e ela est\u00E1 devendo desde 27/10','\u26A1 Era descanso: o upper de sexta veio para hoje. N\u00E3o disputa com o long\u00E3o de ontem nem com a perna de amanh\u00E3']}
  : i===5
@@ -862,6 +865,8 @@ const domingo = i===0
 // longao de 8km com o motivo escrito, para o numero menor nao parecer desleixo.
 const sabado = i===4
  ? {t:'\u2B50 LONG\u00C3O 8km',ex:['Long run 8km',TETO_FACIL,TEN_ANT,PLANO_B_FRIO,'\u26A1 Era 12km. Depois de 14 dias parado, 12 n\u00E3o treina \u2014 arrisca. A escada recome\u00E7a em 8, volta a 10 em 12/12 e chega em 12 no Brasil, cinco dias antes da prova','\u00B7 Sauna depois']}
+ : i===5
+ ? {t:'\u2B50 LONG\u00C3O 8km',ex:['Long run 8km',TETO_FACIL,TEN_ANT,PLANO_B_FRIO,'\u26A1 Era 10km. Depois do torcicolo e de 8 dias parados, 8 \u00E9 o passo certo \u2014 voc\u00EA fez 5,17km quinta','\u{1F45F} No DURAMO: o long\u00E3o \u00E9 onde a dor lateral aparece, e o rod\u00EDzio segue at\u00E9 o Brasil','\u26A1 LENTO. Se terminar com vontade de continuar, foi no ritmo certo','\u00B7 Sauna depois']}
  : lrRua(bLR[i],TEN_ANT);
 p.push({phase:'Base Berlim \u2014 Sem '+(i+1)+(cut?' \u{1F7E1} al\u00EDvio':'')+' \u00B7 t\u00EAnis f'+fase,num:i+26,color:'#EFF6FF',text:'#1E40AF',template:[
 cut?PERNA_LEVE:(i===4?PERNA_VOLTA:PERNA), cut?BIKE_CURTA:BIKE, easyRua(bEasy[i],TEN_CM), qual, sexta, sabado, domingo
