@@ -924,7 +924,11 @@ p.push({phase:'\u{1F3C1} S\u00C3O SILVESTRE \u2014 31/12',num:34,color:'#FEF2F2'
 '\u26A0\uFE0F Dor lateral antes do km 3: encerra. N\u00E3o vale Berlim nem Copenhague']},
 {t:'\u{1F389} Ano Novo \u2014 OFF total',ex:['Descanso total','\u26A1 Correu 15km ontem e virou o ano. Hoje n\u00E3o se treina nada'],rest:true},
 {t:'Regenerativo 5km ou caminhada',ex:['Corrida Z1 5km bem leve, ou caminhada de 40min','\u{1F4CA} Teto 150 bpm \u2014 isso \u00E9 soltar a perna','\u26A1 Se a perna estiver queixando da prova, caminha e pronto'],rest:false},
-REST_DAY
+{t:'\u2708\uFE0F Descanso \u2014 viagem para o Rio',ex:['Descanso completo',
+'\u2708\uFE0F NA MALA, e a semana inteira depende disso: o DURAMO e o EL\u00C1STICO da reabilita\u00E7\u00E3o. N\u00E3o tem academia no Rio \u2014 de 04 a 07 tudo sai de t\u00EAnis, el\u00E1stico e peso do corpo',
+'\u{1F45F} O CloudMonster pode ficar em casa: tudo que voc\u00EA vai correr no Rio \u00E9 rua, e rua \u00E9 Duramo',
+'\u26A1 Terceiro dia depois de 15km de prova. Hoje descanso \u00E9 treino',
+'\u00B7 Bon\u00E9 ou viseira e protetor solar tamb\u00E9m \u2014 voc\u00EA vai correr de manh\u00E3 cedo, mas o sol do Rio sobe r\u00E1pido'],rest:true}
 ]});
 // Depois da Sao Silvestre: S35 recupera (10km), S36 reconstroi (13km), S37 segue
 // sendo a semana-chave (16km) e S38 afunila para o voo.
@@ -935,10 +939,52 @@ const brQual=[
  {t:'Qualidade \u2014 3\u00D72km (esteira)',ex:['Aquecimento 10min Z2','3\u00D72km a 6:00/km \u2014 ESTEIRA',INCL_FIXA,'Recupera\u00E7\u00E3o: 3min trote entre',TETO175]},
  {t:'Trote leve + strides',ex:['Corrida Z2 4km leve \u2014 ESTEIRA',INCL_FIXA,'4-6 strides de 20s',TETO_FACIL,'\u26A1 Semana do voo \u2014 s\u00F3 manter']}
 ];
+// --- RIO 03-07/01: sem academia e sem esteira. So a S35 (i===0) usa estes quatro dias. ---
+// As cinco ultimas linhas de exercicio de PERNA_RIO repetem os nomes de MUSC_LEGS_RUN de
+// proposito: getExKey() corta o sufixo NxM, entao mudar serie/repeticao preserva a chave do
+// historico de carga. Leg press, stiff com halteres e cadeira flexora nao tem como ser feitos.
+const PERNA_RIO={t:'Pernas \u2014 SEM ACADEMIA (peso do corpo)',ex:[
+'Agachamento livre 3x15',
+'Stiff unilateral sem peso 3x12 cada perna',
+'Afundo b\u00FAlgaro 3x10 cada perna',
+'Ponte de gl\u00FAteo com p\u00E9s elevados 3x15',
+'Panturrilha em p\u00E9 4x20',
+'Panturrilha sentado 3x15',
+'Prancha 3x45s',
+'Abdominal infra 3x15',
+'\u26A1 Sa\u00EDram leg press, stiff com halteres e cadeira flexora \u2014 n\u00E3o d\u00E1 sem academia. Os outros CINCO s\u00E3o os nomes de sempre, ent\u00E3o o seu hist\u00F3rico de carga continua inteiro para quando voc\u00EA voltar',
+'\u26A1 Dia 4 depois de 15km de prova: peso do corpo aqui \u00E9 SORTE, n\u00E3o preju\u00EDzo. \u00C9 menos carga que leg press com 65kg, e \u00E9 exatamente o que uma semana de p\u00F3s-prova pede',
+'\u00B7 Afundo b\u00FAlgaro: p\u00E9 de tr\u00E1s na cama ou na cadeira. \u00C9 o exerc\u00EDcio mais ligado \u00E0 dor lateral \u2014 esse n\u00E3o pula',
+'\u00B7 Panturrilha em p\u00E9 na quina de um degrau, calcanhar descendo at\u00E9 embaixo. Sem peso, compensa na repeti\u00E7\u00E3o: 4x20',
+'\u00B7 Panturrilha sentado: sentado na cama, joelho a 90\u00B0, empurra com a ponta do p\u00E9. P\u00F5e a mochila em cima da coxa se quiser carga',
+'\u00B7 Sauna s\u00F3 se o hotel tiver. N\u00E3o faz falta']};
+const REAB_A_RIO={t:'\u{1FA7A} Reabilita\u00E7\u00E3o A \u2014 no quarto',ex:[...REAB_A,
+'\u26A1 Esta sess\u00E3o j\u00E1 era toda de peso do corpo: no Rio n\u00E3o muda nada, desde que o el\u00E1stico esteja na mala',
+'\u26A1 Sem o el\u00E1stico: EVERS\u00C3O ISOM\u00C9TRICA \u2014 lateral de fora do p\u00E9 contra o p\u00E9 da cama ou a parede, empurra para fora e segura 10s, 10 vezes cada p\u00E9. Resolve, mas \u00E9 plano B',
+'\u26A1 Tr\u00EAs corridas de rua em 15 dias, 37km somados, ZERO dor lateral. Esta sess\u00E3o \u00E9 parte do motivo \u2014 semana de rua desconhecida n\u00E3o \u00E9 hora de afrouxar nela']};
+const QUA_RIO={t:'Z2 4km \u2014 RUA, no Rio',ex:['Corrida Z2 4km f\u00E1cil \u2014 na RUA',
+'\u{1F4CA} TETO DE 170 bpm \u2014 topo da Z2 com a FCmax recalibrada em 196 (31/12). As outras semanas do app ainda escrevem 165; nos dias do Rio vale 170',
+'\u{1F45F} T\u00CANIS: o DURAMO \u2014 \u00E9 o que tem rua nas pernas e quatro long\u00F5es sem dor',
+'\u26A1 ANTES DAS 6h30, sem exce\u00E7\u00E3o. O Rio em janeiro \u00E9 mais \u00DAMIDO que S\u00E3o Paulo, e umidade alta \u00E9 pior para voc\u00EA do que calor seco: ela trava a evapora\u00E7\u00E3o do suor, que \u00E9 exatamente o seu limitante. 26/12 e 31/12 provaram isso',
+'\u{1F4CD} Lagoa Rodrigo de Freitas: circuito fechado de ~7,5km, plano, com bebedouro e banheiro. Calibra a volta no rel\u00F3gio no primeiro giro, como voc\u00EA fez no Ibirapuera. \u00C9 a melhor op\u00E7\u00E3o do Rio',
+'\u{1F4CD} Alternativa: cal\u00E7ad\u00E3o de Copacabana, Ipanema ou Leblon \u2014 plano, cont\u00EDnuo e com brisa do mar',
+'\u26D4 NADA DE AREIA, e nada da faixa inclinada do cal\u00E7ad\u00E3o perto da \u00E1gua. Areia fofa e piso com caimento lateral s\u00E3o a carga exata que acordou a dor dos peroneais em 30/09. Cal\u00E7ad\u00E3o plano ou a Lagoa',
+'\u{1F4A7} \u00C1gua antes de sair e na volta. Se n\u00E3o for rodar perto de bebedouro, leva garrafa',
+'\u26A1 Primeira corrida depois da prova que n\u00E3o \u00E9 regenerativa. Se o joelho ou a panturrilha ainda estiverem queixando de 31/12, encurta para 3km sem d\u00F3 nenhuma']};
+const QUI_RIO={t:'Z2 5km + strides \u2014 RUA, no Rio',ex:['Corrida Z2 5km leve \u2014 na RUA',
+'4-6 strides de 20s',
+'\u{1F4CA} TETO DE 170 bpm \u2014 topo da Z2 com a FCmax em 196',
+'\u{1F45F} T\u00CANIS: o DURAMO',
+'\u26D4 O 4\u00D71km a 5:55/km SAI desta semana. Tiro em ritmo fixo s\u00F3 funciona com piso e clima controlados, e aqui seria rua desconhecida, calor \u00FAmido do Rio e 7 dias de uma prova de 15km nas pernas. \u00C9 assim que semana de recupera\u00E7\u00E3o vira les\u00E3o',
+'\u26A1 Os strides d\u00E3o o est\u00EDmulo de velocidade sem o custo do tiro: 20s acelerando at\u00E9 uns 80%, em trecho PLANO e liso, com 1min de caminhada entre cada. N\u00E3o \u00E9 treino de ritmo, \u00E9 de t\u00E9cnica',
+'\u26A1 O 4\u00D71km volta dia 14/01, na esteira \u2014 onde ele foi desenhado para ser feito',
+'\u26A1 Mesma regra de ontem: antes das 6h30, Lagoa ou cal\u00E7ad\u00E3o plano, nada de areia',
+'\u26A1 Se hoje for o dia da viagem de volta, troca por caminhada de 30min e n\u00E3o fica devendo nada. Correr com pressa de aeroporto n\u00E3o rende']};
 for(let i=0;i<4;i++){
 const ult=(i===3);
+const rio=(i===0);
 p.push({phase:'\u{1F1E7}\u{1F1F7} Brasil \u2014 Sem '+(i+4)+(ult?' \u2708\uFE0F volta':(i===2?' \u2B50\u2B50 CHAVE':(i===0?' \u{1F504} p\u00F3s-prova':''))),num:i+35,color:'#FFFBEB',text:'#92400E',template:[
-ult?PERNA_LEVE:PERNA, {t:'Reabilita\u00E7\u00E3o A',ex:REAB_A}, easyEst(brEasy[i],TEN_EST_CM), {...brQual[i],ex:[...brQual[i].ex,TEN_EST_CM]}, ult?UPPER_LEVE:UPPER, lrEst(brLR[i],i%2?TEN_EST_ANT:TEN_EST_CM),
+ult?PERNA_LEVE:(rio?PERNA_RIO:PERNA), rio?REAB_A_RIO:{t:'Reabilita\u00E7\u00E3o A',ex:REAB_A}, rio?QUA_RIO:easyEst(brEasy[i],TEN_EST_CM), rio?QUI_RIO:{...brQual[i],ex:[...brQual[i].ex,TEN_EST_CM]}, ult?UPPER_LEVE:UPPER, lrEst(brLR[i],i%2?TEN_EST_ANT:TEN_EST_CM),
 ult?{t:'\u2708\uFE0F Volta \u2014 embarque 23:10',ex:['Descanso','\u2708\uFE0F 23:10 Guarulhos \u2192 Frankfurt, chega 01/02 14:55','\u26A1 Voc\u00EA volta com base de 16km. Era 12km no plano original'],rest:true}:REST_DAY
 ]});
 }
